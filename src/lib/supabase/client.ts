@@ -1,0 +1,14 @@
+"use client";
+
+import { createBrowserClient } from "@supabase/ssr";
+import { getSupabaseConfig } from "./config";
+
+export function createClient() {
+  const { url, publishableKey } = getSupabaseConfig();
+  if (!url || !publishableKey) {
+    throw new Error(
+      "Supabase is not configured. Please set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in .env.local."
+    );
+  }
+  return createBrowserClient(url, publishableKey);
+}

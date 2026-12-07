@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --bb-bg: #101326;
+  --bb-bg-secondary: #171b33;
+  --bb-surface: #20243d;
+  --bb-border: rgba(137, 87, 255, 0.24);
+  --bb-ink: #f5f6ff;
+  --bb-muted: #a9aec5;
+  --bb-primary: #8957ff;
+  --bb-cyan: #20d9e8;
+  --bb-orange: #ff9b42;
+  --bb-green: #43d9a3;
+  --bb-gold: #ffd166;
+}
+
+html,
+body {
+  background-color: var(--bb-bg);
+  color: var(--bb-ink);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+*:focus-visible {
+  outline: 2.5px solid var(--bb-cyan);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.bb-card {
+  background: var(--bb-surface);
+  border: 1px solid rgba(169, 174, 197, 0.14);
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 32px -12px rgba(4, 6, 18, 0.65);
+}
+
+.bb-card-neon {
+  background: linear-gradient(155deg, rgba(32, 36, 61, 0.96), rgba(23, 27, 51, 0.96));
+  border: 1px solid rgba(137, 87, 255, 0.32);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 12px 34px -12px rgba(4, 6, 18, 0.75),
+    0 0 24px -12px rgba(137, 87, 255, 0.35);
+}
+
+.bb-grid-bg {
+  background-color: #101326;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(137, 87, 255, 0.14), transparent 36%),
+    radial-gradient(circle at 85% 20%, rgba(32, 217, 232, 0.11), transparent 34%),
+    radial-gradient(rgba(169, 174, 197, 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+.bb-input {
+  background-color: #171b33;
+  border: 1px solid rgba(169, 174, 197, 0.22);
+  color: #f5f6ff;
+}
+
+.bb-input::placeholder {
+  color: #7c83a3;
+}
+
+.bb-input:focus {
+  border-color: #20d9e8;
+}
